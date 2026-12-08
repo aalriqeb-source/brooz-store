@@ -1,5 +1,7 @@
 import { Routes, Route, Navigate, Link } from 'react-router-dom';
 import Login from './pages/Login.jsx';
+import ProductsPage from './pages/ProductsPage';
+import ProductDetailsPage from './pages/ProductDetailsPage';
 import Register from './pages/Register.jsx';
 
 function HomePlaceholder() {
@@ -39,10 +41,12 @@ function HomePlaceholder() {
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<HomePlaceholder />} />
+      <Route path="/" element={<ProductsPage />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="/products" element={<ProductsPage />} />
+      <Route path="/products/:id" element={<ProductDetailsPage />} />
+      <Route path="*" element={<Navigate to="/products" replace />} />
     </Routes>
   );
 }
